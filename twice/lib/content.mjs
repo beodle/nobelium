@@ -20,6 +20,7 @@ async function pages(path,body){
 function rich(items=[]){
  return items.map(x=>{
  let s=escape(x.plain_text).replaceAll('\n','<br>')
+ if(x.annotations?.code)s='<code>'+s+'</code>'
  if(x.annotations?.bold)s='<strong>'+s+'</strong>'
  if(x.annotations?.italic)s='<em>'+s+'</em>'
  if(x.annotations?.underline)s='<u>'+s+'</u>'
@@ -33,6 +34,9 @@ async function render(id){
  const k=b.type,v=b[k],tag=({heading_1:'h1',heading_2:'h2',heading_3:'h3',quote:'blockquote',callout:'blockquote',code:'pre',bulleted_list_item:'li',numbered_list_item:'li'})[k]||'p'
  const raw=v?.external?.url||v?.file?.url||v?.url
  const src=url(raw)
+ if(k==='table'){html+='<div class="table-wrap"><table><tbody>'+await render(b.id)+'</tbody></table></div>';continue}
+ if(k==='table_row'){html+='<tr>'+v.cells.map(cell=>'<td>'+rich(cell)+'</td>').join('')+'</tr>';continue}
+ if(k==='to_do'){html+='<p class="check-item">'+(v.checked?'✓ ':'□ ')+rich(v.rich_text)+'</p>';continue}
  if(k==='image'&&src)html+='<figure><img src="'+src+'" alt="'+escape(v.caption.map(t=>t.plain_text).join(''))+'"><figcaption>'+rich(v.caption)+'</figcaption></figure>'
  else if(k==='divider')html+='<hr>'
  else if(k==='video'&&src&&/youtube.com\/embed\//.test(raw))html+='<iframe src="'+src+'" title="YouTube" loading="lazy" allowfullscreen></iframe>'
@@ -61,6 +65,6 @@ async function live(){
 export async function load(){
  if(!process.env.NOTION_TOKEN&&!process.env.NOTION_PAGE_ID)return data.map(p=>({...p,date:Date.parse(p.date)}))
  if(!process.env.NOTION_TOKEN||!process.env.NOTION_PAGE_ID)throw Error('Set both Notion variables')
- if(!pending||Date.now()>until){until=Date.now()+10000;pending=live().catch(e=>{pending=null;throw e})}
+ if(!pending||Date.now()>until){until=Infinity;pending=live().then(rows=>{until=Date.now()+10000;return rows}).catch(e=>{pending=null;throw e})}
  return pending
 }

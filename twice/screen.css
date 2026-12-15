@@ -4,3 +4,5 @@
 .kg-video-large-play-icon,.kg-video-player{display:none}
 
 .post-cover{margin:32px 0 40px}.post-cover img{width:100%;height:auto;border-radius:2px}
+
+.table-wrap{overflow-x:auto;margin:1.8em 0}article table{width:100%;border-collapse:collapse;font-size:.87em;line-height:1.6}article td{padding:10px 14px;border:1px solid #e6e3da;vertical-align:top}article tr:first-child{background:#f6f2e9;font-weight:600}article code{font-size:.85em;background:#f3f0e9;padding:2px 4px;border-radius:3px}.check-item{margin-bottom:.5em}
