@@ -1,4 +1,5 @@
 import data from './archive.mjs'
+import {youtubeEmbedUrl} from './youtube.mjs'
 const escape=s=>String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const url=s=>/^https?:\/\//i.test(s)?escape(s):''
 const plain=p=>p?.rich_text?.map(x=>x.plain_text).join('')||''
@@ -34,6 +35,13 @@ async function render(id){
  const k=b.type,v=b[k],tag=({heading_1:'h1',heading_2:'h2',heading_3:'h3',quote:'blockquote',callout:'blockquote',code:'pre',bulleted_list_item:'li',numbered_list_item:'li'})[k]||'p'
  const raw=v?.external?.url||v?.file?.url||v?.url
  const src=url(raw)
+ const standalone=k==='paragraph'&&v?.rich_text?.length===1?v.rich_text[0].href||v.rich_text[0].text?.link?.url:null
+ const youtube=youtubeEmbedUrl(raw||standalone)
+ if(youtube){
+  html+='<figure class="youtube-embed"><iframe src="'+escape(youtube)+'" title="YouTube video player" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></figure>'
+  if(v.caption?.length)html+='<figcaption>'+rich(v.caption)+'</figcaption>'
+  continue
+ }
  if(k==='table'){html+='<div class="table-wrap"><table><tbody>'+await render(b.id)+'</tbody></table></div>';continue}
  if(k==='table_row'){html+='<tr>'+v.cells.map(cell=>'<td>'+rich(cell)+'</td>').join('')+'</tr>';continue}
  if(k==='to_do'){html+='<p class="check-item">'+(v.checked?'✓ ':'□ ')+rich(v.rich_text)+'</p>';continue}
