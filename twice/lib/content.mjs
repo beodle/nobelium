@@ -42,6 +42,19 @@ async function render(id){
   if(v.caption?.length)html+='<figcaption>'+rich(v.caption)+'</figcaption>'
   continue
  }
+ const linked=raw||standalone
+ if(linked&&url(linked)&&!['image','file','pdf','audio'].includes(k)){
+  let parsed
+  try{parsed=new URL(linked)}catch{}
+  if(parsed&&/\.(mp4|m4v|webm)$/i.test(parsed.pathname)){
+   html+='<figure class="video-embed"><video controls playsinline preload="metadata" src="'+url(linked)+'"></video></figure>';continue
+  }
+  if(parsed&&['paragraph','bookmark','embed','link_preview'].includes(k)){
+   const label=(v.rich_text||[]).map(x=>x.plain_text).join('')||(v.caption||[]).map(x=>x.plain_text).join('')||parsed.hostname
+   const lines=label.split(/\n+/).filter(Boolean)
+   html+='<a class="link-card" href="'+url(linked)+'" target="_blank" rel="noopener noreferrer"><strong>'+escape(lines[0])+'</strong>'+(lines.length>1?'<span>'+escape(lines.slice(1).join(' '))+'</span>':'')+'<small>'+escape(parsed.hostname)+'</small></a>';continue
+  }
+ }
  if(k==='table'){html+='<div class="table-wrap"><table><tbody>'+await render(b.id)+'</tbody></table></div>';continue}
  if(k==='table_row'){html+='<tr>'+v.cells.map(cell=>'<td>'+rich(cell)+'</td>').join('')+'</tr>';continue}
  if(k==='to_do'){html+='<p class="check-item">'+(v.checked?'✓ ':'□ ')+rich(v.rich_text)+'</p>';continue}
