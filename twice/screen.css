@@ -12,3 +12,5 @@ section .link-card{display:block;text-decoration:none;border:1px solid #dedacf;b
 article blockquote p:last-child{margin-bottom:0}article blockquote>blockquote{margin:1em 0}
 
 article figure figcaption{margin-top:10px;line-height:1.65;letter-spacing:0}article figcaption a{color:inherit}
+
+article mark{background:#eee6d8;color:inherit}
