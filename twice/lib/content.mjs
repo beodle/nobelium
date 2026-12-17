@@ -59,7 +59,10 @@ async function render(id){
  if(k==='table'){html+='<div class="table-wrap"><table><tbody>'+await render(b.id)+'</tbody></table></div>';continue}
  if(k==='table_row'){html+='<tr>'+v.cells.map(cell=>'<td>'+rich(cell)+'</td>').join('')+'</tr>';continue}
  if(k==='to_do'){html+='<p class="check-item">'+(v.checked?'✓ ':'□ ')+rich(v.rich_text)+'</p>';continue}
- if(k==='image'&&src)html+='<figure><img src="'+src+'" alt="'+escape(v.caption.map(t=>t.plain_text).join(''))+'"><figcaption>'+rich(v.caption)+'</figcaption></figure>'
+ if(k==='image'&&src){
+  const caption=v.caption||[]
+  html+='<figure><img src="'+src+'" alt="'+escape(caption.map(t=>t.plain_text).join(''))+'">'+(caption.length?'<figcaption>'+rich(caption)+'</figcaption>':'')+'</figure>'
+ }
  else if(k==='divider')html+='<hr>'
  else if(k==='video'&&src&&/youtube.com\/embed\//.test(raw))html+='<iframe src="'+src+'" title="YouTube" loading="lazy" allowfullscreen></iframe>'
  else if(k==='video'&&src)html+='<video controls preload="metadata" src="'+src+'"></video>'
