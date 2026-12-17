@@ -55,6 +55,7 @@ async function render(id){
    html+='<a class="link-card" href="'+url(linked)+'" target="_blank" rel="noopener noreferrer"><strong>'+escape(lines[0])+'</strong>'+(lines.length>1?'<span>'+escape(lines.slice(1).join(' '))+'</span>':'')+'<small>'+escape(parsed.hostname)+'</small></a>';continue
   }
  }
+ if(k==='quote'){html+='<blockquote>'+rich(v.rich_text)+(b.has_children?await render(b.id):'')+'</blockquote>';continue}
  if(k==='table'){html+='<div class="table-wrap"><table><tbody>'+await render(b.id)+'</tbody></table></div>';continue}
  if(k==='table_row'){html+='<tr>'+v.cells.map(cell=>'<td>'+rich(cell)+'</td>').join('')+'</tr>';continue}
  if(k==='to_do'){html+='<p class="check-item">'+(v.checked?'✓ ':'□ ')+rich(v.rich_text)+'</p>';continue}

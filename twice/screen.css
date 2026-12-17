@@ -8,3 +8,5 @@
 .table-wrap{overflow-x:auto;margin:1.8em 0}article table{width:100%;border-collapse:collapse;font-size:.87em;line-height:1.6}article td{padding:10px 14px;border:1px solid #e6e3da;vertical-align:top}article tr:first-child{background:#f6f2e9;font-weight:600}article code{font-size:.85em;background:#f3f0e9;padding:2px 4px;border-radius:3px}.check-item{margin-bottom:.5em}
 
 section .link-card{display:block;text-decoration:none;border:1px solid #dedacf;border-radius:6px;padding:20px 22px;margin:28px 0;line-height:1.6;background:#faf8f2}section .link-card:hover{border-color:#9e8d76;background:#f5f1e8}.link-card strong{display:block;font-size:17px}.link-card span{display:block;margin-top:8px;font-size:14px;color:#6c665c}.link-card small{font-size:12px;margin-top:10px}.video-embed video{width:100%;height:auto}
+
+article blockquote p:last-child{margin-bottom:0}article blockquote>blockquote{margin:1em 0}
